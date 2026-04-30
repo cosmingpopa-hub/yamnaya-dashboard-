@@ -748,6 +748,12 @@ td:first-child {
   font-size: var(--text-lg);
 }
 
+.sources h4 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
 .sources a {
   color: var(--color-primary);
   font-weight: 800;

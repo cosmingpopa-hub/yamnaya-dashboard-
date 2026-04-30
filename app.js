@@ -84,8 +84,13 @@ const ui = {
     status: "Status",
     sourcesLabel: "Sources",
     sourcesTitle: "Sources and limitations",
+    sourcesDisclaimer:
+      "This map is not an official archaeological gazetteer. Aggregated points are approximate visual markers derived from published regional distributions.",
     sourcesHtml:
       'Interpretive data is based on <a href="https://ibn.idsi.md/sites/default/files/imag_file/21_26_Cultura%20Iamnaia%20in%20spatiul%20carpato-nistrean_probleme%20si%20perspective.pdf" target="_blank" rel="noreferrer">Victoria Surdu, “Cultura Iamnaia în spaţiul carpato-nistrean”</a>, <a href="https://hal.science/hal-03642088/file/03-BSPF_2020_1_Preda-Balanica_et_al.pdf" target="_blank" rel="noreferrer">Preda-Bălănică, Frînculeasa, Heyd et al., “The Yamnaya Impact North of the Lower Danube”</a>, <a href="http://www.z-studarch.ro/2020_34/3_Franculeasa.pdf" target="_blank" rel="noreferrer">Frînculeasa, “Earthen burial mounds and the Coțofeni Culture south of the Carpathians”</a>, and the <a href="https://www.helsinki.fi/en/researchgroups/the-yamnaya-impact-on-prehistoric-europe/news/the-first-yamnaya-burial-of-the-year-2021-excavated-in-romania" target="_blank" rel="noreferrer">University of Helsinki note on Ariceștii-Rahtivani</a>.',
+    uaicTitle: "UAIC Iași research context",
+    uaicHtml:
+      'The methodological layer also references work by <a href="https://scholar.google.com/citations?user=1PKJ6WIAAAAJ&hl=en" target="_blank" rel="noreferrer">Neculai Bolohan, Alexandru Ioan Cuza University of Iași</a>, especially <a href="https://www.jstor.org/stable/j.ctv13nb7sb.17" target="_blank" rel="noreferrer">“Plant textiles in a grave mound of the Early Bronze Age in eastern Romania”</a> with Ciprian-Cătălin Lazanu and <a href="http://saa.uaic.ro/what-can-adna-analysis-tell-us-more-on-an-old-funerary-discovery/" target="_blank" rel="noreferrer">“What can aDNA analysis tell us more on an old funerary discovery?”</a>. These works support the dashboard’s attention to organic funerary traces, mobility, ancient DNA and Early Bronze Age burial interpretation in eastern Romania.',
     limitations:
       "The dashboard includes an aggregated 262-monument layer for visual exploration. For publication, formal GIS work or export-grade research, replace the aggregated points with a verified site-by-site gazetteer.",
     noResults: "No monuments match the current filter combination.",
@@ -172,8 +177,13 @@ const ui = {
     status: "Status",
     sourcesLabel: "Surse",
     sourcesTitle: "Surse și limitări",
+    sourcesDisclaimer:
+      "Această hartă nu este un gazetteer arheologic oficial. Punctele agregate sunt markeri vizuali aproximativi derivați din distribuții regionale publicate.",
     sourcesHtml:
       'Datele interpretative se bazează pe <a href="https://ibn.idsi.md/sites/default/files/imag_file/21_26_Cultura%20Iamnaia%20in%20spatiul%20carpato-nistrean_probleme%20si%20perspective.pdf" target="_blank" rel="noreferrer">Victoria Surdu, „Cultura Iamnaia în spaţiul carpato-nistrean”</a>, <a href="https://hal.science/hal-03642088/file/03-BSPF_2020_1_Preda-Balanica_et_al.pdf" target="_blank" rel="noreferrer">Preda-Bălănică, Frînculeasa, Heyd et al., „The Yamnaya Impact North of the Lower Danube”</a>, <a href="http://www.z-studarch.ro/2020_34/3_Franculeasa.pdf" target="_blank" rel="noreferrer">Frînculeasa, „Earthen burial mounds and the Coțofeni Culture south of the Carpathians”</a> și <a href="https://www.helsinki.fi/en/researchgroups/the-yamnaya-impact-on-prehistoric-europe/news/the-first-yamnaya-burial-of-the-year-2021-excavated-in-romania" target="_blank" rel="noreferrer">nota University of Helsinki despre Ariceștii-Rahtivani</a>.',
+    uaicTitle: "Context de cercetare UAIC Iași",
+    uaicHtml:
+      'Stratul metodologic include și lucrări ale lui <a href="https://scholar.google.com/citations?user=1PKJ6WIAAAAJ&hl=en" target="_blank" rel="noreferrer">Neculai Bolohan, Universitatea „Alexandru Ioan Cuza” din Iași</a>, în special <a href="https://www.jstor.org/stable/j.ctv13nb7sb.17" target="_blank" rel="noreferrer">„Plant textiles in a grave mound of the Early Bronze Age in eastern Romania”</a>, împreună cu Ciprian-Cătălin Lazanu, și <a href="http://saa.uaic.ro/what-can-adna-analysis-tell-us-more-on-an-old-funerary-discovery/" target="_blank" rel="noreferrer">„What can aDNA analysis tell us more on an old funerary discovery?”</a>. Aceste lucrări susțin atenția dashboardului pentru urme organice funerare, mobilitate, ADN antic și interpretarea mormintelor din epoca bronzului timpuriu în estul României.',
     limitations:
       "Dashboardul include un strat agregat de 262 monumente pentru explorare vizuală. Pentru publicații, export sau GIS oficial, recomand înlocuirea punctelor agregate cu un gazetteer verificat sit-cu-sit.",
     noResults: "Nu există monumente pentru combinația curentă de filtre.",
@@ -305,8 +315,11 @@ function applyLanguage() {
 
   setAttr(".sources", "aria-label", "sourcesLabel");
   setText(".sources h3", "sourcesTitle");
-  setHtml(".sources p:first-of-type", "sourcesHtml");
-  setText(".sources p:last-of-type", "limitations");
+  setText(".sources .sources-disclaimer", "sourcesDisclaimer");
+  setHtml(".sources .sources-main", "sourcesHtml");
+  setText(".sources .sources-limitations", "limitations");
+  setText(".sources h4", "uaicTitle");
+  setHtml(".sources .sources-uaic", "uaicHtml");
 }
 
 const namedSites = [
