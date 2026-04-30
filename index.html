@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yamnaya/Iamnaia Atlas 3300-2600 BCE | Eastern Europe tumuli dashboard</title>
+    <meta
+      name="description"
+      content="Interactive map dashboard for Yamnaya/Iamnaia sites in Eastern Europe, with filters for period, tumulus type, grave goods and funerary rituals."
+    />
+    <meta property="og:title" content="Yamnaya/Iamnaia Atlas 3300-2600 BCE" />
+    <meta
+      property="og:description"
+      content="Interactive map, 262-monument Carpathian-Dniester corpus and recent tumuli such as Ariceștii-Rahtivani."
+    />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=general-sans@500,600,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Sari la conținut</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigare și filtre">
+        <header class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img" aria-label="Logo Atlas Iamnaia">
+              <path d="M24 5 42 17v14L24 43 6 31V17L24 5Z" />
+              <path d="M24 11v26M12 20l12 7 12-7" />
+              <circle cx="24" cy="24" r="4" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">Atlas digital</p>
+            <h1>Iamnaia 3300-2600 î.Hr.</h1>
+          </div>
+        </header>
+
+        <section class="source-note" aria-label="Notă despre date">
+          <strong>Corpus de lucru</strong>
+          <p>
+            262 monumente carpato-nistrene sunt modelate ca puncte agregate pe baza literaturii. Coordonatele exacte
+            publicate sunt păstrate doar pentru siturile identificate nominal.
+          </p>
+        </section>
+
+        <form class="filters" aria-label="Filtre dashboard">
+          <fieldset>
+            <legend>Perioadă</legend>
+            <div class="range-row">
+              <label for="start-year">De la</label>
+              <output id="start-output" for="start-year">3300</output>
+            </div>
+            <input
+              id="start-year"
+              data-testid="input-start-year"
+              type="range"
+              min="2600"
+              max="3300"
+              step="25"
+              value="3300"
+              aria-describedby="range-help"
+            />
+            <div class="range-row">
+              <label for="end-year">Până la</label>
+              <output id="end-output" for="end-year">2600</output>
+            </div>
+            <input
+              id="end-year"
+              data-testid="input-end-year"
+              type="range"
+              min="2600"
+              max="3300"
+              step="25"
+              value="2600"
+              aria-describedby="range-help"
+            />
+            <p id="range-help" class="hint">Ani î.Hr.; intervalul este inclusiv.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Tip tumul</legend>
+            <label><input data-testid="check-tumul-primary" type="checkbox" name="tumul" value="primary" checked /> Primar</label>
+            <label><input data-testid="check-tumul-secondary" type="checkbox" name="tumul" value="secondary" checked /> Secundar</label>
+            <label><input data-testid="check-tumul-mantle" type="checkbox" name="tumul" value="mantle" checked /> Manta nouă</label>
+            <label><input data-testid="check-tumul-cromlech" type="checkbox" name="tumul" value="cromlech" checked /> Cromlech/șanț</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Inventar</legend>
+            <label><input data-testid="check-inventory-ceramic" type="checkbox" name="inventory" value="ceramic" checked /> Ceramică</label>
+            <label><input data-testid="check-inventory-metal" type="checkbox" name="inventory" value="metal" checked /> Metal</label>
+            <label><input data-testid="check-inventory-flint" type="checkbox" name="inventory" value="flint" checked /> Silex/os</label>
+            <label><input data-testid="check-inventory-vehicle" type="checkbox" name="inventory" value="vehicle" checked /> Vehicul/lemn</label>
+            <label><input data-testid="check-inventory-none" type="checkbox" name="inventory" value="none" checked /> Inventar redus</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Ritual funerar</legend>
+            <label><input data-testid="check-ritual-supine" type="checkbox" name="ritual" value="supine" checked /> Decubit dorsal</label>
+            <label><input data-testid="check-ritual-flexed" type="checkbox" name="ritual" value="flexed" checked /> Genunchi ridicați</label>
+            <label><input data-testid="check-ritual-crouched" type="checkbox" name="ritual" value="crouched" checked /> Chircit lateral</label>
+            <label><input data-testid="check-ritual-ochre" type="checkbox" name="ritual" value="ochre" checked /> Ocru roșu</label>
+            <label><input data-testid="check-ritual-mat" type="checkbox" name="ritual" value="mat" checked /> Rogojină/lemn</label>
+          </fieldset>
+
+          <div class="filter-actions">
+            <button type="button" data-testid="button-reset" id="reset-filters">Reset</button>
+            <button type="button" data-testid="button-export" id="export-csv">Export CSV</button>
+          </div>
+        </form>
+      </aside>
+
+      <main class="main" id="main">
+        <section class="topbar" aria-label="Rezumat">
+          <div>
+            <p class="eyebrow">Europa de Est și nordul Dunării de Jos</p>
+            <h2>Hartă de lucru pentru tumuli și morminte Iamnaia/Yamnaya</h2>
+          </div>
+          <div class="top-actions">
+            <button data-testid="button-language" id="lang-toggle" type="button" aria-label="Switch language">RO</button>
+            <button data-testid="button-theme" id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
+            <button data-testid="button-focus-aricesti" id="focus-aricesti" type="button">Ariceștii-Rahtivani</button>
+          </div>
+        </section>
+
+        <section class="kpi-grid" aria-label="Indicatori">
+          <article class="kpi-card">
+            <span>Monumente filtrate</span>
+            <strong data-testid="text-visible-count" id="visible-count">262</strong>
+          </article>
+          <article class="kpi-card">
+            <span>Morminte estimate</span>
+            <strong data-testid="text-grave-count" id="grave-count">1558</strong>
+          </article>
+          <article class="kpi-card">
+            <span>Cu ocru</span>
+            <strong data-testid="text-ochre-count" id="ochre-count">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span>Interval activ</span>
+            <strong data-testid="text-period-active" id="period-active">3300-2600</strong>
+          </article>
+        </section>
+
+        <section class="workspace">
+          <div class="map-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Distribuție spațială</h3>
+                <p>Clustere după Nistru-Prut, Bugeac, nordul Dunării și Muntenia.</p>
+              </div>
+              <div class="legend" aria-label="Legendă hartă">
+                <span><i class="dot high"></i> cert</span>
+                <span><i class="dot medium"></i> agregat</span>
+                <span><i class="dot recent"></i> recent</span>
+              </div>
+            </div>
+            <div id="map" data-testid="map-yamnaya" class="map" role="application" aria-label="Harta siturilor Iamnaia"></div>
+          </div>
+
+          <aside class="detail-panel" aria-label="Detalii sit selectat">
+            <div class="panel-heading compact">
+              <div>
+                <h3 id="detail-title" data-testid="text-detail-title">Selectează un monument</h3>
+                <p id="detail-region">Detaliile apar aici.</p>
+              </div>
+            </div>
+            <dl class="detail-list">
+              <div>
+                <dt>Datare</dt>
+                <dd id="detail-date">-</dd>
+              </div>
+              <div>
+                <dt>Tip</dt>
+                <dd id="detail-type">-</dd>
+              </div>
+              <div>
+                <dt>Ritual</dt>
+                <dd id="detail-ritual">-</dd>
+              </div>
+              <div>
+                <dt>Inventar</dt>
+                <dd id="detail-inventory">-</dd>
+              </div>
+              <div>
+                <dt>Certitudine</dt>
+                <dd id="detail-confidence">-</dd>
+              </div>
+            </dl>
+            <div class="mini-chart" aria-label="Distribuție filtrată după perioadă">
+              <h4>Distribuție cronologică</h4>
+              <div id="bars" data-testid="chart-period-bars"></div>
+            </div>
+            <div class="method">
+              <h4>Metodă</h4>
+              <p>
+                Punctele agregate aproximează densitatea din literatura publicată; ele nu înlocuiesc un gazetteer
+                arheologic cu coordonate excavate.
+              </p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="table-section" aria-label="Tabel monumente">
+          <div class="panel-heading">
+            <div>
+              <h3>Lista monumentelor</h3>
+              <p>Sortată după certitudine, apoi după vechime.</p>
+            </div>
+            <input
+              id="search"
+              data-testid="input-search"
+              type="search"
+              placeholder="Caută localitate sau regiune"
+              aria-label="Caută localitate sau regiune"
+            />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sit / cluster</th>
+                  <th>Regiune</th>
+                  <th>Datare</th>
+                  <th>Tip tumul</th>
+                  <th>Ritual</th>
+                  <th>Inventar</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="site-table" data-testid="table-sites"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="sources" aria-label="Surse">
+          <h3>Surse și limitări</h3>
+          <p>
+            Datele interpretative se bazează pe
+            <a href="https://ibn.idsi.md/sites/default/files/imag_file/21_26_Cultura%20Iamnaia%20in%20spatiul%20carpato-nistrean_probleme%20si%20perspective.pdf" target="_blank" rel="noreferrer"
+              >Victoria Surdu, „Cultura Iamnaia în spaţiul carpato-nistrean”</a
+            >,
+            <a href="https://hal.science/hal-03642088/file/03-BSPF_2020_1_Preda-Balanica_et_al.pdf" target="_blank" rel="noreferrer"
+              >Preda-Bălănică, Frînculeasa, Heyd et al., „The Yamnaya Impact North of the Lower Danube”</a
+            >,
+            <a href="http://www.z-studarch.ro/2020_34/3_Franculeasa.pdf" target="_blank" rel="noreferrer"
+              >Frînculeasa, „Earthen burial mounds and the Coțofeni Culture south of the Carpathians”</a
+            >
+            și
+            <a href="https://www.helsinki.fi/en/researchgroups/the-yamnaya-impact-on-prehistoric-europe/news/the-first-yamnaya-burial-of-the-year-2021-excavated-in-romania" target="_blank" rel="noreferrer"
+              >nota University of Helsinki despre Ariceștii-Rahtivani</a
+            >.
+          </p>
+          <p>
+            Dashboardul include un strat agregat de 262 monumente pentru explorare vizuală. Pentru publicații, export sau
+            GIS oficial, recomand înlocuirea punctelor agregate cu un gazetteer verificat sit-cu-sit.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
